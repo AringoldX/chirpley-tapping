@@ -14,6 +14,7 @@ import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { setTasks } from "@/redux/reducers/TaskReducer";
 import { PersistGate } from "redux-persist/integration/react";
+import { Analytics } from '@vercel/analytics/next';
 
 const AppWrapper = ({ Component, pageProps }: any) => {
   const dispatch = useDispatch();
@@ -54,6 +55,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <SnackbarProvider>
           {/* <Header /> */}
           <AppWrapper Component={Component} pageProps={pageProps} />
+          <Analytics />
           <Footer />
         </SnackbarProvider>
       </PersistGate>
